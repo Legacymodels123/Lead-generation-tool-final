@@ -51,7 +51,14 @@ Fill in:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Sign up with email/password on first visit.
+Open [http://localhost:3000](http://localhost:3000).
+
+### Demo account
+
+- **Email:** `levi@legacy.com`
+- **Password:** `legacy123`
+
+Email confirmation is enabled in Supabase; the demo account is pre-confirmed for local testing.
 
 ### 5. Build for production
 
