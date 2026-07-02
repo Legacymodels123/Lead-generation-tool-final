@@ -8,9 +8,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Legacy Lead Intelligence",
+  title: {
+    default: "Loopwerk",
+    template: "%s | Loopwerk",
+  },
   description:
-    "Premium B2B lead intelligence platform for Legacy Models Group / Holland Oto",
+    "Loopwerk — installatie en onderhoud voor verwarming en sanitair in Winterswijk.",
 };
 
 export default function RootLayout({
@@ -19,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="nl">
       <body className={`${inter.variable} font-sans`}>{children}</body>
     </html>
   );

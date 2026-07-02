@@ -1,0 +1,19 @@
+.loopwerk-site {
+  background-color: var(--lw-background);
+  color: var(--lw-base-dark);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.loopwerk-site h1,
+.loopwerk-site h2,
+.loopwerk-site h3 {
+  color: var(--lw-base-dark);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.loopwerk-site a {
+  text-decoration: none;
+}
