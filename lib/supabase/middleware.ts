@@ -1,12 +1,39 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+function isPublicMarketingRoute(pathname: string) {
+  return (
+    pathname === "/" ||
+    pathname === "/diensten" ||
+    pathname === "/over-ons" ||
+    pathname === "/contact"
+  );
+}
+
 export async function updateSession(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    if (
+      isPublicMarketingRoute(pathname) ||
+      pathname.startsWith("/login") ||
+      pathname.startsWith("/api")
+    ) {
+      return NextResponse.next({ request });
+    }
+
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    supabaseUrl,
+    supabaseAnonKey,
     {
       cookies: {
         getAll() {
@@ -29,14 +56,9 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
   const isAuthRoute = pathname.startsWith("/login");
   const isApiRoute = pathname.startsWith("/api");
-  const isPublicRoute =
-    pathname === "/" ||
-    pathname === "/diensten" ||
-    pathname === "/over-ons" ||
-    pathname === "/contact";
+  const isPublicRoute = isPublicMarketingRoute(pathname);
 
   if (!user && !isAuthRoute && !isApiRoute && !isPublicRoute) {
     const url = request.nextUrl.clone();
